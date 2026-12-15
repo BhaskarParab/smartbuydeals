@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "republic-day-sale-2027",
+    "name": "Republic Day Sale 2027",
+    "store": "Amazon & Flipkart",
+    "type": "seasonal",
+    "expectedStart": "2027-01-19",
+    "expectedEnd": "2027-01-28",
+    "status": "expected",
+    "lastVerified": "2026-12-14",
+    "summary": "Major e-commerce platforms kick off the year with Republic Day sales across electronics, fashion, and home essentials.",
+    "bestCategories": [
+      { "category": "Smartphones", "note": "Launch-day discounts and exchange bonuses on new models." },
+      { "category": "Large Appliances", "note": "Refrigerators and washing machines see deep price cuts." },
+      { "category": "Fashion", "note": "Winter wardrobe clearance across apparel and footwear." }
+    ],
+    "tips": [
+      "Compare prices across Amazon and Flipkart before buying.",
+      "Use bank-card offers for instant discounts.",
+      "Check exchange values for old devices ahead of time."
+    ],
+    "affiliateUrl": "#"
+  },
+  {
+    "slug": "end-of-season-sale-2027",
+    "name": "End of Season Sale 2027",
+    "store": "Myntra & Ajio",
+    "type": "seasonal",
+    "expectedStart": "2027-02-10",
+    "expectedEnd": "2027-02-18",
+    "status": "expected",
+    "lastVerified": "2026-12-14",
+    "summary": "Fashion retailers clear winter inventory with steep markdowns on apparel, footwear, and accessories.",
+    "bestCategories": [
+      { "category": "Winter Wear", "note": "Jackets, sweaters, and thermals at clearance prices." },
+      { "category": "Footwear", "note": "Boots and formal shoes marked down heavily." },
+      { "category": "Accessories", "note": "Bags, belts, and wallets see extra discounts." }
+    ],
+    "tips": [
+      "Sizes sell out fast in popular styles—add to cart early.",
+      "Stack platform coupons on top of sale prices.",
+      "Check return policies before ordering."
+    ],
+    "affiliateUrl": "#"
+  },
+  {
+    "slug": "amazon-great-indian-festival-2026",
+    "name": "Amazon Great Indian Festival 2026",
+    "store": "Amazon",
+    "type": "annual",
+    "expectedStart": "2026-10-01",
+    "expectedEnd": "2026-10-09",
+    "status": "expected",
+    "lastVerified": "2026-12-14",
+    "summary": "Amazon's flagship annual sale featuring electronics, home goods, and fashion ahead of the festive season.",
+    "bestCategories": [
+      { "category": "Electronics", "note": "TVs, headphones, and smart home devices lead the discounts." },
+      { "category": "Large Appliances", "note": "Kitchen and laundry appliances see festival pricing." },
+      { "category": "Smartphones", "note": "New phone launches often coincide with the sale." }
+    ],
+    "tips": [
+      "Prime members get early access to deals.",
+      "Track prices using price-history tools before purchasing.",
+      "Opt for no-cost EMI on high-value electronics."
+    ],
+    "affiliateUrl": "#"
+  },
+  {
+    "slug": "flipkart-big-billion-days-2026",
+    "name": "Flipkart Big Billion Days 2026",
+    "store": "Flipkart",
+    "type": "annual",
+    "expectedStart": "2026-10-05",
+    "expectedEnd": "2026-10-13",
+    "status": "expected",
+    "lastVerified": "2026-12-14",
+    "summary": "Flipkart's annual mega sale competing with the festive season, focused on smartphones and electronics.",
+    "bestCategories": [
+      { "category": "Smartphones", "note": "Flagship and mid-range phones get the deepest cuts." },
+      { "category": "Electronics", "note": "Laptops, tablets, and accessories discounted." },
+      { "category": "Home & Furniture", "note": "Furniture and home decor see seasonal markdowns." }
+    ],
+    "tips": [
+      "Flipkart Plus members get early access to deals.",
+      "Compare bank offers across cards for instant discount.",
+      "Check seller ratings and warranty before ordering."
+    ],
+    "affiliateUrl": "#"
+  }
+]

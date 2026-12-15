@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartBuyDeal
 
-## Getting Started
+Sale calendar and "buy now or wait?" guide for major Indian online shopping sales (smartbuydeal.in).
 
-First, run the development server:
+## Tech stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js (App Router), TypeScript, Tailwind CSS
+- Statically generated, deployable on Vercel free tier
+- No database — all sale data lives in `data/sales.json`
+- Mobile-first, light theme, one accent color
+
+## Project structure
+
+```
+app/
+  data/sales.json          # All sale data (edit this to add/change sales)
+  src/
+    app/
+      layout.tsx           # Root shell + metadata + nav + footer
+      page.tsx             # Home (/)
+      sitemap.ts           # sitemap.xml
+      robots.ts            # robots.txt
+      about/page.tsx       # /about
+      disclosure/page.tsx  # /disclosure
+      sales/page.tsx       # /sales (server page + metadata)
+      sales/[slug]/page.tsx # /sales/[slug] (detail + JSON-LD)
+    components/
+      Navigation.tsx
+      Footer.tsx
+      Countdown.tsx        # client component, hydration-safe
+      SaleCard.tsx
+      SaleBadge.tsx
+      BuyNowOrWaitWidget.tsx
+      SalesPageClient.tsx
+    lib/sales.ts           # date/sale utility functions (Asia/Kolkata)
+    lib/sales.test.ts      # unit tests
+    types/sale.ts          # Sale type
+  vitest.config.ts
+  tsconfig.json
+  package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding or editing a sale
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All sale data lives in `data/sales.json`. It is an array of sale objects:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```json
+{
+  "slug": "republic-day-sale-2027",
+  "name": "Republic Day Sale 2027",
+  "store": "Amazon & Flipkart",
+  "type": "seasonal",
+  "expectedStart": "2027-01-19",
+  "expectedEnd": "2027-01-28",
+  "status": "expected",
+  "lastVerified": "2026-12-14",
+  "summary": "....",
+  "bestCategories": [{ "category": "Smartphones", "note": "...." }],
+  "tips": ["...."],
+  "affiliateUrl": "#"
+}
+```
 
-## Learn More
+Fields:
+- `slug` — unique URL-friendly identifier (used in `/sales/<slug>`).
+- `name` — sale name.
+- `store` — retailer(s) running the sale.
+- `type` — `"annual"` or `"seasonal"`.
+- `expectedStart` / `expectedEnd` — ISO dates (`YYYY-MM-DD`).
+- `status` — `"expected"` (default) or `"confirmed"`.
+- `lastVerified` — ISO date you last verified the dates.
+- `summary` — one- or two-sentence description.
+- `bestCategories` — array of `{ category, note }`.
+- `tips` — array of short buying tips (qualitative only — do not invent discount percentages).
+- `affiliateUrl` — affiliate link (use `"#"` until you have real links).
 
-To learn more about Next.js, take a look at the following resources:
+To add a sale, append a new object to the array. To edit, find the object by `slug` and update its fields. Dates drive the upcoming/live/past computation automatically using Asia/Kolkata time.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev        # dev server
+pnpm build      # production build (static export)
+pnpm start      # production server
+pnpm lint       # ESLint
+pnpm test       # vitest unit tests
+```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Connect the `app/` folder to Vercel. It is a static Next.js site and works on the free tier. No build command changes are needed — `next build` handles prerendering all sale pages from `data/sales.json`.
