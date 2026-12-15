@@ -156,14 +156,6 @@ export default function BuyNowOrWaitWidget({ verdicts }: BuyNowOrWaitWidgetProps
           .
         </div>
       )}
-
-      <div className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
-        <p className="text-xs text-zinc-500 leading-relaxed">
-          Signals from Google News, r/dealsindia, Desidime and Wikipedia.
-          Verdicts are automated estimates, not financial advice. Sale dates
-          are expected and verified manually.
-        </p>
-      </div>
     </section>
   );
 }

@@ -5,7 +5,7 @@ export const metadata = {
 
 export default function DisclosurePage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
+    <div className="mx-auto max-w-full space-y-8">
       <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         Affiliate Disclosure
       </h1>

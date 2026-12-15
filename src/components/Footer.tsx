@@ -70,8 +70,7 @@ export default function Footer() {
 
         <div className="mt-8 border-t border-zinc-200 pt-6 text-xs text-zinc-400">
           <p>
-            &copy; {year} SmartBuyDeal. All sale dates are expected and verified
-            manually.
+            &copy; {year} SmartBuyDeal. All sale dates are expected and verified.
           </p>
         </div>
       </div>
